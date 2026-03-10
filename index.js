@@ -52,7 +52,13 @@ const employees = [
  * có ít nhất 1 phương thức liên lạc (hoặc có email, hoặc có phoneNumber). => filter + ||
  */
 
+// const contactEmployees = employees.filter((employee) => {
+//      return employee.email || employee.phoneNumber;
+// });
+//     console.log(contactEmployees);
+
 const contactEmployees = employees.filter((employee) => {
-     return employee.email || employee.phoneNumber;
+    const { email, phoneNumber } = employee;
+    return email || phoneNumber;
 });
-    console.log(contactEmployees);
+   console.log(contactEmployees);
