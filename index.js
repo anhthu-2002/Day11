@@ -53,6 +53,6 @@ const employees = [
  */
 
 const contactEmployees = employees.filter((employee) => {
-     return employee.email !== null || employee.phoneNumber !== null;
+     return employee.email || employee.phoneNumber;
 });
     console.log(contactEmployees);
