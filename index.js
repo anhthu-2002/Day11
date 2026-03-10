@@ -72,11 +72,34 @@ const contactEmployees = employees.filter((employee) => {
      Cập nhật email này vào record của nhân viên đó.
  */
 
-const emailEmployees = employees.map((employee) => {
-    if (!employee.email) {
-        employee.email = `${employee.id}_${employee.position.toLowerCase()}@company.com`;
-    }
-    return employee;
-});
+// const emailEmployees = employees.map((employee) => {
+//     if (!employee.email) {
+//         employee.email = `${employee.id}_${employee.position.toLowerCase()}@company.com`;
+//     }
+//     return employee;
+// });
 
+//     console.log(emailEmployees);
+
+
+// const emailEmployees = employees.map((employee) => {
+//     const { email, id, position } = employee;
+
+//     if (!email) {
+//         employee.email = `${employee.id}_${employee.position.toLowerCase()}@company.com`;
+//     }
+//     return employee;
+//    });
+
+//    console.log(emailEmployees);
+
+
+    const emailEmployees = employees.map((employee) => {
+    const { email, id, position } = employee;
+
+    // Toán tử 3 ngôi
+     return email
+     ? employee
+     : { ...employee, email:`${employee.id}_${employee.position.toLowerCase()}@company.com`};
+    });
     console.log(emailEmployees);
